@@ -10,6 +10,7 @@
     # Slicer de las impresoras Bambu Lab, ver pkgs/bambu-studio
     (callPackage ../../pkgs/bambu-studio { })
     (callPackage ../../pkgs/learnharness { })
+    kicad
     # De kadachi: utilidades de escritorio
     pcmanfm-qt
     lxqt.lxqt-archiver
