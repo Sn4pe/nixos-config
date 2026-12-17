@@ -45,9 +45,18 @@ local servers = {
     end,
   },
   vue_ls = {},
+  -- vscode-langservers-extracted y yaml-language-server
+  jsonls = {},
+  cssls = {},
+  html = {},
+  yamlls = {},
 }
 
 for server, config in pairs(servers) do
   vim.lsp.config(server, config)
-  vim.lsp.enable(server)
+  -- Solo los que están instalados: si falta un binario, no da error al abrir el archivo
+  local cmd = vim.lsp.config[server].cmd
+  if type(cmd) ~= "table" or vim.fn.executable(cmd[1]) == 1 then
+    vim.lsp.enable(server)
+  end
 end

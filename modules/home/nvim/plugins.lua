@@ -125,16 +125,25 @@ require("conform").setup({
   },
   formatters_by_ft = {
     bash = { "shfmt" },
+    css = { "prettier" },
+    html = { "prettier" },
     javascript = { "prettier" },
+    javascriptreact = { "prettier" },
+    json = { "prettier" },
+    jsonc = { "prettier" },
+    markdown = { "prettier" },
+    yaml = { "prettier" },
     lua = { "stylua" },
     nix = { "nixfmt" },
     python = { "ruff_format" },
     sh = { "shfmt" },
     svelte = { "prettier" },
     typescript = { "prettier" },
+    typescriptreact = { "prettier" },
     vue = { "prettier" },
   },
-  format_on_save = { timeout_ms = 500, lsp_format = "fallback" },
+  -- 2 s y no 500 ms: el primer prettier/stylua tras abrir (con los LSP arrancando) pasa de 500 ms
+  format_on_save = { timeout_ms = 2000, lsp_format = "fallback" },
 })
 
 -- Autopairs

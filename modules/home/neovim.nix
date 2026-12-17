@@ -43,6 +43,7 @@
           sql
           svelte
           toml
+          tsx
           typescript
           vue
           yaml
@@ -85,6 +86,10 @@
       prettier
       shfmt
       stylua
+
+      # jsonls, cssls, html y yamlls
+      vscode-langservers-extracted
+      yaml-language-server
 
       fzf
       ripgrep
