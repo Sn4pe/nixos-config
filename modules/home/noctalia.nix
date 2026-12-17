@@ -25,6 +25,7 @@ in
         # Fuente: `noctalia msg plugins source add sn4pe path ~/Projects/noctalia-plugins`
         "sn4pe/octobar" # usa la sesión de `gh`; no guarda tokens
         "sn4pe/workbench" # local, ver workbench.nix
+        "sn4pe/lyrics"
       ];
       # PRs que te asignan, que esperan tu revisión, los tuyos y donde te mencionan, sin los proyectos personales
       plugin_settings."sn4pe/octobar" = {
@@ -124,7 +125,7 @@ in
               # Solo la usa el monitor derecho
               {
                 id = "music";
-                members = [ "media" ];
+                members = [ "sn4pe/lyrics:lyrics" ];
               }
             ];
         # Monitor derecho (Slack, Spotify, docs): sin estadísticas ni bandeja, que ya están a la izquierda.
@@ -178,6 +179,7 @@ in
 
       shell = {
         polkit_agent = true;
+        panel.transparency_mode = "glass";
         # Menú de Ctrl+Alt+Supr: apagar, reiniciar, bloquear. Sin suspender (ver system/desktop.nix)
         session = {
           grid = true;
