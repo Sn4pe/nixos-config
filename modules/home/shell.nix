@@ -28,6 +28,14 @@
         bindkey "^[OB" history-beginning-search-forward-end
         zstyle ':completion:*' menu select
         zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+
+        claude() {
+          if [[ -f $HOME/.local/bin/claude-account ]]; then
+            python3 $HOME/.local/bin/claude-account "$@"
+          else
+            command claude "$@"
+          fi
+        }
       '';
       shellAliases = {
         rbd = "nh os switch";
