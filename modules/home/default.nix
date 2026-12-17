@@ -18,6 +18,7 @@
     ./keyfling.nix
     ./accioshot.nix
     ./halo.nix
+    ./aws-emulator.nix
     ./wordle-es.nix
     ./salamanca-bus.nix
     ./neovim.nix

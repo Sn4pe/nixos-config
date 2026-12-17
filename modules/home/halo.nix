@@ -26,6 +26,31 @@ let
     label = "Menú";
     items = [
       {
+        key = "x";
+        label = "AWS local";
+        icon = "network-server-symbolic";
+        items = [
+          {
+            key = "u";
+            label = "Levantar";
+            icon = "media-playback-start-symbolic";
+            exec = "aws-emu up";
+          }
+          {
+            key = "s";
+            label = "Parar";
+            icon = "media-playback-stop-symbolic";
+            exec = "aws-emu down";
+          }
+          {
+            key = "t";
+            label = "Terminal";
+            icon = "utilities-terminal-symbolic";
+            exec = terminal "aws-emu shell";
+          }
+        ];
+      }
+      {
         key = "a";
         label = "Aspecto";
         icon = "applications-graphics-symbolic";
