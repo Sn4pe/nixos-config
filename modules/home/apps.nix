@@ -5,6 +5,8 @@
     obsidian
     spotify
     google-chrome
+    wordcraft
+    pdfcraft
     # Agentes de código que siguen corriendo sin la app abierta, ver pkgs/herdr
     (callPackage ../../pkgs/herdr { })
     # Slicer de las impresoras Bambu Lab, ver pkgs/bambu-studio

@@ -26,7 +26,10 @@ in
       "video/mp4" = "mpv.desktop";
       "video/x-matroska" = "mpv.desktop";
       "video/webm" = "mpv.desktop";
-      "application/pdf" = "firefox.desktop";
+      "application/pdf" = "ai.storyteller.pdfcraft.desktop";
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document" = "ai.storyteller.wordcraft.desktop";
+      "application/vnd.oasis.opendocument.text" = "ai.storyteller.wordcraft.desktop";
+      "application/rtf" = "ai.storyteller.wordcraft.desktop";
       "x-scheme-handler/http" = "open-link.desktop";
       "x-scheme-handler/https" = "open-link.desktop";
       "text/html" = "open-link.desktop";
