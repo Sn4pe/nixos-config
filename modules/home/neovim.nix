@@ -66,6 +66,7 @@
       mini-icons
       catppuccin-nvim
       obsidian-nvim
+      render-markdown-nvim
     ];
 
     extraPackages = with pkgs; [
