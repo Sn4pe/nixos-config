@@ -45,19 +45,31 @@ vim.o.undofile = true
 vim.opt.fillchars:append("diff:╱")
 
 -- Mensajes en ventana flotante (con cmdheight = 0 si no se pierden). Errores y salidas largas, en el pager
-require("vim._core.ui2").enable({
-  msg = {
-    target = "msg",
-    targets = {
-      emsg = "pager",
-      echoerr = "pager",
-      lua_error = "pager",
-      list_cmd = "pager",
-      shell_out = "pager",
-      shell_err = "pager",
-      verbose = "pager",
+-- API privada (antes vim._extui): si cambia de nombre en otra versión, que no tumbe el resto de la config
+local ui2_ok, ui2 = pcall(require, "vim._core.ui2")
+if not ui2_ok then
+  vim.notify("vim._core.ui2 no existe en esta versión de nvim: mensajes en la línea de comandos", vim.log.levels.WARN)
+end
+
+local ui2_enabled, ui2_err = true, nil
+if ui2_ok then
+  ui2_enabled, ui2_err = pcall(ui2.enable, {
+    msg = {
+      target = "msg",
+      targets = {
+        emsg = "pager",
+        echoerr = "pager",
+        lua_error = "pager",
+        list_cmd = "pager",
+        shell_out = "pager",
+        shell_err = "pager",
+        verbose = "pager",
+      },
+      msg = { height = 0.3, timeout = 5000 },
+      pager = { height = 0.5 },
     },
-    msg = { height = 0.3, timeout = 5000 },
-    pager = { height = 0.5 },
-  },
-})
+  })
+end
+if not ui2_enabled then
+  vim.notify("ui2.enable falló: " .. tostring(ui2_err), vim.log.levels.WARN)
+end

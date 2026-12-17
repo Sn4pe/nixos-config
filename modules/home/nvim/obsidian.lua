@@ -1,14 +1,19 @@
--- Los vaults salen de la config de la app de Obsidian: sin ninguno abierto allí, no se carga
+local vault = vim.env.HOME .. "/Documentos/Obsidian/dev"
 local config_path = vim.env.XDG_CONFIG_HOME or vim.env.HOME .. "/.config"
 local obsidian_config_file = config_path .. "/obsidian/obsidian.json"
 
-if not vim.uv.fs_stat(obsidian_config_file) then
-  return
+local workspaces = {}
+local function add(path)
+  if vim.uv.fs_stat(path) and not vim.iter(workspaces):any(function(w) return w.path == path end) then
+    table.insert(workspaces, { name = vim.fs.basename(path), path = path })
+  end
 end
 
-local workspaces = {}
-for _, vault in pairs(vim.json.decode(vim.fn.readblob(obsidian_config_file)).vaults or {}) do
-  table.insert(workspaces, { name = vim.fs.basename(vault.path), path = vault.path })
+add(vault)
+if vim.uv.fs_stat(obsidian_config_file) then
+  for _, app_vault in pairs(vim.json.decode(vim.fn.readblob(obsidian_config_file)).vaults or {}) do
+    add(app_vault.path)
+  end
 end
 
 if #workspaces == 0 then
@@ -53,7 +58,8 @@ vim.keymap.set({ "n" }, "<leader>od", "<cmd>Obsidian today<CR>")
 vim.api.nvim_create_autocmd("User", {
   pattern = "ObsidianNoteEnter",
   callback = function(ev)
-    vim.keymap.set({ "n", "v", "i" }, "<C-l>", "<cmd>Obsidian toggle_checkbox<cr>", {
+    -- No en <C-l>, que es moverse a la ventana de la derecha
+    vim.keymap.set({ "n", "v" }, "<leader>ox", "<cmd>Obsidian toggle_checkbox<cr>", {
       buffer = ev.buf,
       desc = "Toggle checkbox",
     })

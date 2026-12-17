@@ -1,5 +1,6 @@
+-- Por FileType (una vez por buffer) y no en cada BufEnter, para no pisar lo que diga .editorconfig
 local function setIndentationWidth(pattern, indentation)
-  vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter" }, {
+  vim.api.nvim_create_autocmd("FileType", {
     pattern = pattern,
     callback = function()
       vim.opt_local.shiftwidth = indentation
@@ -57,5 +58,4 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 })
 
 -- Indentation
-setIndentationWidth("*.lua", 2)
-setIndentationWidth("*.nix", 2)
+setIndentationWidth({ "lua", "nix" }, 2)
