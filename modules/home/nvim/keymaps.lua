@@ -42,14 +42,27 @@ vim.keymap.set({ "n" }, "<leader>dn", getDiagnosticJumpFunction(1), { desc = "Go
 vim.keymap.set({ "n" }, "<leader>lg", require("config.lazygit").open, { desc = "Open lazygit in a floating window" })
 
 -- Contexto para el agente
-vim.keymap.set("n", "<leader>yf", function()
+-- En <leader>c y no <leader>y: <leader>y{motion} es copiar al portapapeles
+vim.keymap.set("n", "<leader>cf", function()
   utils.yank_path_with_line(":.")
 end, { desc = "Copy relative path#Lline" })
-vim.keymap.set("n", "<leader>yp", function()
+vim.keymap.set("n", "<leader>cp", function()
   utils.yank_path_with_line(":p")
 end, { desc = "Copy absolute path#Lline" })
 vim.keymap.set("x", "<leader>cc", "<Esc><Cmd>lua require('config.utils').copy_as_codeblock()<CR>", {
   desc = "Copy selection as a Markdown code block",
+})
+vim.keymap.set("n", "<leader>cn", utils.add_note_for_line, { desc = "Add a note for the agent on this line" })
+vim.keymap.set("x", "<leader>cn", "<Esc><Cmd>lua require('config.utils').add_note_for_selection()<CR>", {
+  desc = "Add a note for the agent on the selection",
+})
+vim.keymap.set("n", "<leader>cs", function()
+  utils.send_notes(false)
+end, { desc = "Send the pending notes to a Claude session" })
+vim.api.nvim_create_autocmd("VimLeavePre", {
+  callback = function()
+    utils.send_notes(true)
+  end,
 })
 
 -- Clipboard
