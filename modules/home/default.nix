@@ -19,6 +19,7 @@
     ./accioshot.nix
     ./halo.nix
     ./wordle-es.nix
+    ./salamanca-bus.nix
     ./neovim.nix
     ./opencode.nix
   ];

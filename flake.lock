@@ -303,10 +303,27 @@
         "hyprglance": "hyprglance",
         "nixpkgs": "nixpkgs",
         "nixpkgs-accioshot": "nixpkgs-accioshot",
+        "salamanca-bus": "salamanca-bus",
         "secrets": "secrets",
         "stylix": "stylix",
         "wordle-es": "wordle-es",
         "zen-browser": "zen-browser"
+      }
+    },
+    "salamanca-bus": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795263808,
+        "narHash": "sha256-/c1UCIqhD0gvrAiorN07f31PvM3tH7sIsrjSncEJoCM=",
+        "owner": "Sn4pe",
+        "repo": "salamanca-bus",
+        "rev": "909d85ddd297d9f2c33225f78f1972d6bbe2d21b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Sn4pe",
+        "repo": "salamanca-bus",
+        "type": "github"
       }
     },
     "secrets": {

@@ -38,6 +38,10 @@
       url = "git+file:///home/dfadon/Projects/wordle-es";
       flake = false;
     };
+    salamanca-bus = {
+      url = "github:Sn4pe/salamanca-bus";
+      flake = false;
+    };
     # Repo privado con lo que no debe ir a este repo público (inventario OCS de AIR).
     # Como kadachi con kadachi-secrets; se descarga con la sesión de `gh`
     secrets = {
