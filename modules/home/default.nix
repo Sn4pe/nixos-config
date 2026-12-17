@@ -20,6 +20,7 @@
     ./halo.nix
     ./wordle-es.nix
     ./neovim.nix
+    ./opencode.nix
   ];
 
   home = {
