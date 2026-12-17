@@ -96,17 +96,19 @@ in
     };
     lazygit = {
       enable = true;
-      # Dentro del <leader>lg de nvim ($NVIM), `e` cierra lazygit y abre el archivo en la ventana de origen
-      # en vez de un nvim anidado (ver nvim/lazygit.lua). Fuera de nvim, un nvim normal
       settings.os =
         let
-          remote = ''nvim --server "$NVIM"'';
-          inNvim = ''${remote} --remote-send q && ${remote} --remote-send '<Cmd>lua require("config.lazygit").focus_origin()<CR>' && ${remote} --remote {{filename}}'';
+          # Ruta absoluta: lazygit la da relativa a la raíz del repo y nvim puede estar en una subcarpeta
+          abs = ''f={{filename}}; case "$f" in /*) ;; *) f="$PWD/$f" ;; esac;'';
+          # Dentro de nvim (<leader>lg): abre el archivo en la ventana de origen y cierra lazygit
+          remote =
+            extra:
+            ''if [ -n "$NVIM" ]; then nvim --server "$NVIM" --remote-expr "v:lua.require'config.lazygit'.focus_origin()" >/dev/null && nvim --server "$NVIM" --remote "$f" && ${extra}nvim --server "$NVIM" --remote-expr "v:lua.require'config.lazygit'.close()" >/dev/null;'';
         in
         {
-          edit = ''if [ -z "$NVIM" ]; then nvim -- {{filename}}; else ${inNvim}; fi'';
-          editAtLine = ''if [ -z "$NVIM" ]; then nvim +{{line}} -- {{filename}}; else ${inNvim} && ${remote} --remote-send ':{{line}}<CR>'; fi'';
-          editInTerminal = true; # fuera de nvim, nvim necesita la terminal
+          edit = ''${abs} ${remote ""} else nvim -- "$f"; fi'';
+          editAtLine = ''${abs} ${remote ''nvim --server "$NVIM" --remote-send "<Cmd>{{line}}<CR>" && ''} else nvim +{{line}} -- "$f"; fi'';
+          editInTerminal = true;
         };
       settings.git.diffRenderers = [
         {
