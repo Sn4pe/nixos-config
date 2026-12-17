@@ -13,16 +13,7 @@ let
   colors = config.lib.stylix.colors;
 
   # `exec` va por /bin/sh cuando el menú ya se ha cerrado
-  # Espera a que se borre el menú para que no salga en la captura
-  shot = mode: ''sleep 0.3; accioshot capture ${mode} --edit --copy --save "$(xdg-user-dir PICTURES)/accioshot"'';
-
   terminal = args: "uwsm app -- kitty ${args}";
-  compose = "~/Projects/agentos/docker/compose";
-  project = key: label: dir: {
-    inherit key label;
-    icon = "folder-symbolic";
-    exec = terminal "--directory ${dir}";
-  };
   wallpaperMode = key: mode: {
     inherit key;
     label = "Fondos: ${mode}";
@@ -34,60 +25,6 @@ let
   menu = {
     label = "Menú";
     items = [
-      {
-        key = "w";
-        label = "Trabajo";
-        icon = "applications-development-symbolic";
-        items = [
-          {
-            key = "u";
-            label = "Levantar agentos";
-            icon = "media-playback-start-symbolic";
-            exec = terminal "--directory ${compose} docker compose watch";
-          }
-          {
-            key = "s";
-            label = "Parar agentos";
-            icon = "media-playback-stop-symbolic";
-            # stop y no down: down -v borraría los datos sembrados
-            exec = "cd ${compose} && docker compose stop && notify-send agentos 'Stack parado'";
-          }
-          {
-            key = "j";
-            label = "Pizarra de Jira";
-            icon = "view-grid-symbolic";
-            # La URL sale del entorno de Jira y no queda en este repo
-            exec = ''. ~/.config/jira/env && xdg-open "''${JIRA_BASE_URL%/}/secure/RapidBoard.jspa?rapidView=203&view=planning"'';
-          }
-          {
-            key = "r";
-            label = "Review del sprint";
-            icon = "x-office-calendar-symbolic";
-            exec = terminal "--hold sprint";
-          }
-          {
-            key = "p";
-            label = "Pull requests";
-            icon = "view-list-symbolic";
-            exec = "noctalia msg panel-toggle sn4pe/octobar:panel";
-          }
-        ];
-      }
-      {
-        key = "p";
-        label = "Proyectos";
-        icon = "folder-open-symbolic";
-        items = [
-          (project "a" "agentos" "~/Projects/agentos")
-          (project "c" "accioshot" "~/Projects/accioshot")
-          (project "h" "halo" "~/Projects/halo")
-          (project "e" "eunoia" "~/Projects/eunoia")
-          (project "p" "noctalia-plugins" "~/Projects/noctalia-plugins")
-          (project "k" "keyfling" "~/Projects/keyfling")
-          (project "g" "hyprglance" "~/Projects/hyprglance")
-          (project "n" "nixos" "/etc/nixos")
-        ];
-      }
       {
         key = "a";
         label = "Aspecto";
@@ -109,37 +46,6 @@ let
           (wallpaperMode "m" "monet")
           (wallpaperMode "s" "sorolla")
           (wallpaperMode "d" "todos")
-        ];
-      }
-      {
-        key = "c";
-        label = "Captura";
-        icon = "camera-photo-symbolic";
-        items = [
-          {
-            key = "r";
-            label = "Zona";
-            icon = "selection-mode-symbolic";
-            exec = shot "region";
-          }
-          {
-            key = "l";
-            label = "Última zona";
-            icon = "view-refresh-symbolic";
-            exec = shot "last-region";
-          }
-          {
-            key = "w";
-            label = "Ventana";
-            icon = "window-new-symbolic";
-            exec = shot "window";
-          }
-          {
-            key = "m";
-            label = "Monitor";
-            icon = "video-display-symbolic";
-            exec = shot "monitor";
-          }
         ];
       }
       {
